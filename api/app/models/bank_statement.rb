@@ -3,5 +3,5 @@ class BankStatement < ApplicationRecord
   has_many :transactions
 
   validates :original_filename, presence: true
-  validates :status, presence: true, inclusion: { in: %w[pending processing completed failed] }
+  validates :status, presence: true, inclusion: { in: %w[pending processing completed failed], message: "must be pending, processing, completed or failed" }
 end
