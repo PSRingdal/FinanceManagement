@@ -36,7 +36,7 @@ gem "image_processing", "~> 1.2"
 # gem "rack-cors"
 
 gem "devise"
-gem 'money', '>= 7.1.1'
+gem "money", ">= 7.1.1"
 gem "launchy"
 
 group :development, :test do
