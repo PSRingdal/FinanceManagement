@@ -41,6 +41,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_004900) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "transactions", force: :cascade do |t|
+    t.date "date"
+    t.string "description"
+    t.decimal "amount", precision: 12, scale: 2
+    t.boolean "is_manually_edited", default: false
+    t.bigint "bank_account_id", null: false
+    t.bigint "bank_statement_id"
+    t.bigint "category_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bank_account_id"], name: "index_transactions_on_bank_account_id"
+    t.index ["bank_statement_id"], name: "index_transactions_on_bank_statement_id"
+    t.index ["category_id"], name: "index_transactions_on_category_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "name"
     t.string "email", default: "", null: false
@@ -56,4 +71,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_004900) do
 
   add_foreign_key "bank_accounts", "users"
   add_foreign_key "bank_statements", "bank_accounts"
+  add_foreign_key "transactions", "bank_accounts"
+  add_foreign_key "transactions", "bank_statements"
+  add_foreign_key "transactions", "categories"
 end
