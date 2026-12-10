@@ -5,5 +5,5 @@ class Transaction < ApplicationRecord
 
   validates :date, presence: true
   validates :description, presence: true
-  validates :amount, presence: true, exclusion: { in: [ 0 ] }
+  validates :amount, presence: true, numericality: { other_than: 0, message: "can't be zero" }
 end
