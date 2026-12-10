@@ -3,9 +3,9 @@
 december_statement:
   original_filename: MyString
   status: MyString
-  bank_account: current_account
+  bank_account: bob_account
 
 september_statement:
   original_filename: MyString
   status: MyString
-  bank_account: current_account
+  bank_account: two
