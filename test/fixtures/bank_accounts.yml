@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-bob_account:
+current_account:
   name: MyString
   bank_name: MyString
   account_type: MyString
   currency: MyString
   user: bob
 
-alice_account:
+current_account:
   name: MyString
   bank_name: MyString
   account_type: MyString
