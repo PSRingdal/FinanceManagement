@@ -1,9 +1,8 @@
 require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
-
   def build_user(**attrs)
-    User.new({ email: "test@example.com", password: "password123"}.merge(attrs))
+    User.new({ email: "test@example.com", password: "password123" }.merge(attrs))
   end
 
   test "user is valid with valid attributes" do
