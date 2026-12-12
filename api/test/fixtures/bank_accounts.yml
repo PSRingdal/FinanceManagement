@@ -7,6 +7,13 @@ bob_account:
   currency: "GBP"
   user: bob
 
+bob_account_2:
+  name: "Saving Account"
+  bank_name: "HSBC"
+  account_type: "savings"
+  currency: "GBP"
+  user: bob
+
 two:
   name: MyString
   bank_name: MyString
