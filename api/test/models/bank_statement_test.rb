@@ -58,4 +58,11 @@ class BankStatementTest < ActiveSupport::TestCase
     assert bank_statement.persisted?
     assert_equal "pending", bank_statement.status
   end
+
+  test "should have many transactions" do
+    bank_statement = bank_statements(:december_statement)
+    assert_equal 2, bank_statement.transactions.count
+    assert_includes bank_statement.transactions, transactions(:grocery_payment)
+    assert_includes bank_statement.transactions, transactions(:subscription_payment)
+  end
 end

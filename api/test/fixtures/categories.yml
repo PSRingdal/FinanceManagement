@@ -4,6 +4,10 @@ groceries:
   name: MyString
   category_type: MyString
 
+subscription:
+  name: MyString
+  category_type: MyString
+
 salary:
   name: MyString
   category_type: MyString
