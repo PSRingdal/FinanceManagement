@@ -32,4 +32,11 @@ class CategoryTest < ActiveSupport::TestCase
     assert_not category.valid?
     assert_includes category.errors[:category_type], "must be income or expense"
   end
+
+  test "should have many transactions" do
+    groceries = categories(:groceries)
+    assert_equal 2, groceries.transactions.count
+    assert_includes groceries.transactions, transactions(:grocery_payment)
+    assert_includes groceries.transactions, transactions(:grocery_payment_2)
+  end
 end

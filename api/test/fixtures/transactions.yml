@@ -9,6 +9,15 @@ grocery_payment:
   amount: 9.99
   is_manually_edited: false
 
+grocery_payment_2:
+  bank_account: bob_account
+  bank_statement: september_statement
+  category: groceries
+  date: 2026-12-15
+  description: MyString
+  amount: 9.99
+  is_manually_edited: false
+
 subscription_payment:
   bank_account: bob_account
   bank_statement: december_statement
