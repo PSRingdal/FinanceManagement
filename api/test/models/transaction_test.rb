@@ -55,4 +55,14 @@ class TransactionTest < ActiveSupport::TestCase
     assert_not transaction.valid?
     assert_includes transaction.errors[:description], "can't be blank"
   end
+
+  test "should be valid without a bank statement" do
+    transaction = build_transaction(bank_statement: nil)
+    assert transaction.valid?
+  end
+
+  test "should be valid without a category" do
+    transaction = build_transaction(category: nil)
+    assert transaction.valid?
+  end
 end
