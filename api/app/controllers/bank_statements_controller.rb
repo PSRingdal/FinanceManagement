@@ -1,0 +1,2 @@
+class BankStatementsController < ApplicationController
+end
