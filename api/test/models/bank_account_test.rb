@@ -66,4 +66,20 @@ class BankAccountTest < ActiveSupport::TestCase
     assert_not bank_account.valid?
     assert_includes bank_account.errors[:user], "must exist"
   end
+
+  test "destroys associated transactions and bank statements" do
+    bank_account = bank_accounts(:bob_account)
+    assert_not_empty bank_account.transactions
+    assert_not_empty bank_account.bank_statements
+
+    transaction_ids = bank_account.transactions.ids
+    statement_ids = bank_account.bank_statements.ids
+
+    assert_difference("BankAccount.count", -1) do
+      bank_account.destroy
+    end
+
+    assert_empty Transaction.where(id: transaction_ids)
+    assert_empty BankStatement.where(id: statement_ids)
+  end
 end
