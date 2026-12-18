@@ -1,2 +1,60 @@
 class BankStatementsController < ApplicationController
+  before_action :authenticate_user!
+  before_action :set_bank_account
+
+  def create
+    file = params[:file]
+
+    return unless valid_file?(file)
+
+    bank_statement = @bank_account.bank_statements.new
+    bank_statement.original_filename = file.original_filename
+    bank_statement.file.attach(file)
+
+    if bank_statement.save
+      render json: {
+        bank_statement: bank_statement.as_json(
+          only: [ :id, :original_filename, :status ]
+        )
+      }, status: :created
+    else
+      render json: { errors: bank_statement.errors },
+        status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def set_bank_account
+    @bank_account = current_user.bank_accounts.find(params[:bank_account_id])
+  end
+
+  def valid_file?(file)
+    unless file.present?
+      render json: { errors: "A file is required" },
+        status: :unprocessable_entity
+      return false
+    end
+
+    unless file.content_type == "text/csv"
+      render json: { errors: "Only CSV files are allowed" },
+        status: :unprocessable_entity
+      return false
+    end
+
+    unless file.original_filename.downcase.end_with? ".csv"
+      render json: { errors: "Only CSV files are allowed" },
+        status: :unprocessable_entity
+      return false
+    end
+
+
+    unless file.size <= 5.megabytes
+      render json: { errors: "File must not exceed 5 MB" },
+        status: :unprocessable_entity
+      return false
+    end
+
+    true
+  end
 end
