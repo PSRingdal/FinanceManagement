@@ -3,14 +3,21 @@ require "test_helper"
 class BankStatementsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @bank_account = bank_accounts(:bob_account)
+    @bank_statement = bank_statements(:november_statement)
   end
 
   test "should upload a CSV bank statement" do
     sign_in users(:bob)
 
     assert_difference("BankStatement.count", 1) do
-      upload(csv_file)
+      assert_enqueued_with(
+        job: ProcessBankStatementJob,
+        args: ->(job_args) { job_args == [ @bank_account.bank_statements.last.id ] }
+      ) do
+        upload(csv_file)
+      end
     end
+
 
     assert_response :created
     assert @bank_account.bank_statements.last.file.attached?

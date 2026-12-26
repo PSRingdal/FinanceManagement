@@ -12,6 +12,7 @@ class BankStatementsController < ApplicationController
     bank_statement.file.attach(file)
 
     if bank_statement.save
+      ProcessBankStatementJob.perform_later(bank_statement.id)
       render json: {
         bank_statement: bank_statement.as_json(
           only: [ :id, :original_filename, :status ]
