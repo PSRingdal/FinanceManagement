@@ -2,12 +2,11 @@ class BankStatementImporterTest < ActionDispatch::IntegrationTest
   setup do
     @bank_account = bank_accounts(:bob_account)
     @bank_statement = bank_statements(:november_statement)
-    @bank_statement.file.attach(valid_csv_file)
     @invalid_row_statement = bank_statements(:october_statement)
-    @invalid_row_statement.file.attach(invalid_row_csv_file)
   end
 
   test "should import all valid transactions from a CSV" do
+    @bank_statement.file.attach(valid_csv_file)
     errors = nil
     assert_difference("@bank_account.transactions.count", 2) do
       errors = BankStatementImporter.new(@bank_statement).call
@@ -17,6 +16,7 @@ class BankStatementImporterTest < ActionDispatch::IntegrationTest
   end
 
   test "should import valid transactions and report invalid rows" do
+    @invalid_row_statement.file.attach(invalid_row_csv_file)
     errors = nil
     assert_difference("@bank_account.transactions.count", 2) do
       errors = BankStatementImporter.new(@invalid_row_statement).call
@@ -34,6 +34,7 @@ class BankStatementImporterTest < ActionDispatch::IntegrationTest
   end
 
   test "should roll back all transactions when an unexpected error occurs" do
+    @bank_statement.file.attach(valid_csv_file)
     counter = 0
     transactions = @bank_statement.bank_account.transactions
     original_create = transactions.method(:create)
