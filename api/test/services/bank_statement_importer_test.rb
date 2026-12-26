@@ -51,6 +51,6 @@ class BankStatementImporterTest < ActionDispatch::IntegrationTest
   end
 
   def invalid_row_csv_file
-    file_fixture_upload("bank_statement_with_invalid_row.csv", "text/csv" )
+    file_fixture_upload("bank_statement_with_invalid_row.csv", "text/csv")
   end
 end

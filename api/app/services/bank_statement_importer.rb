@@ -12,8 +12,8 @@ class BankStatementImporter
     csv_content = @bank_statement.file.download
     table = CSV.parse(csv_content, headers: true)
     headers = table.headers
-    required_headers = ["date", "description", "paid in", "paid out"]
-    raise "Header not found" unless required_headers.all? {|header| headers.include?(header)}
+    required_headers = [ "date", "description", "paid in", "paid out" ]
+    raise "Header not found" unless required_headers.all? { |header| headers.include?(header) }
     errors = []
     ActiveRecord::Base.transaction do
       table.each_with_index do |row, index|
@@ -53,7 +53,7 @@ class BankStatementImporter
           errors << "Row #{index + 2}: Description is missing or blank."
           next
         end
-        transaction = @bank_statement.bank_account.transactions.create(date: parsed_date, description: description ,amount: parsed_amount, bank_statement: @bank_statement)
+        transaction = @bank_statement.bank_account.transactions.create(date: parsed_date, description: description, amount: parsed_amount, bank_statement: @bank_statement)
         unless transaction.persisted?
           transaction.errors.full_messages.each do |error|
             errors << "Row #{index + 2}: #{error}"
