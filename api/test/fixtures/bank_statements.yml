@@ -5,6 +5,16 @@ december_statement:
   status: MyString
   bank_account: bob_account
 
+november_statement:
+  original_filename: "bank_statement.csv"
+  status: "pending"
+  bank_account: bob_account
+
+october_statement:
+  original_filename: "bank_statement_with_invalid_row.csv"
+  status: "pending"
+  bank_account: bob_account
+
 september_statement:
   original_filename: MyString
   status: MyString
