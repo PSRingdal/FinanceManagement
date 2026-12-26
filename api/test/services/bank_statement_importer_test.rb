@@ -22,8 +22,15 @@ class BankStatementImporterTest < ActionDispatch::IntegrationTest
       errors = BankStatementImporter.new(@invalid_row_statement).call
     end
     assert_equal 1, errors.count
-    assert_includes(errors, "Row 4: Invalid date format.")
+    assert_equal(4, errors[0][:row_number])
+    assert_equal("Invalid date format.", errors[0][:message])
+    assert_equal("invalid_date", errors[0][:error_type])
     assert_equal 2, @invalid_row_statement.transactions.count
+    assert_equal 1, @invalid_row_statement.import_errors.count
+    invalid_row_statement = @invalid_row_statement.import_errors.first
+    assert_equal 4, invalid_row_statement.row_number
+    assert_equal "Invalid date format.", invalid_row_statement.message
+    assert_equal "invalid_date", invalid_row_statement.error_type
   end
 
   test "should roll back all transactions when an unexpected error occurs" do
