@@ -6,6 +6,7 @@ class ProcessBankStatementJob < ApplicationJob
     bank_statement.update(status: "processing")
     begin
       BankStatementImporter.new(bank_statement).call
+      bank_statement.update(status: "completed")
     rescue
       bank_statement.update(status: "failed")
       raise
