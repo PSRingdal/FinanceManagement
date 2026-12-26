@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_184948) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_162054) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -67,6 +67,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_184948) do
     t.string "category_type"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "import_errors", force: :cascade do |t|
+    t.integer "row_number", null: false
+    t.string "error_type", null: false
+    t.text "message", null: false
+    t.bigint "bank_statement_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bank_statement_id"], name: "index_import_errors_on_bank_statement_id"
   end
 
   create_table "solid_queue_batch_executions", force: :cascade do |t|
@@ -251,6 +261,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_184948) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "bank_accounts", "users"
   add_foreign_key "bank_statements", "bank_accounts"
+  add_foreign_key "import_errors", "bank_statements"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
