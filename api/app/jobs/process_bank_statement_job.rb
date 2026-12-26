@@ -7,7 +7,7 @@ class ProcessBankStatementJob < ApplicationJob
     begin
       BankStatementImporter.new(bank_statement).call
       bank_statement.update(status: "completed")
-    rescue
+    rescue StandardError
       bank_statement.update(status: "failed")
       raise
     end
