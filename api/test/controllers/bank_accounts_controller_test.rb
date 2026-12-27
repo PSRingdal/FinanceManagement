@@ -42,6 +42,29 @@ class BankAccountsControllerTest < ActionDispatch::IntegrationTest
     assert_equal users(:bob).id, BankAccount.last.user_id
   end
 
+  test "should return only the current user's bank accounts" do
+    sign_in users(:bob)
+    get bank_accounts_url
+
+    assert_response :success
+    bank_accounts = JSON.parse(response.body)["bank_accounts"]
+    assert_equal([ bank_accounts(:bob_account).id, bank_accounts(:bob_account_2).id ].sort,
+      bank_accounts.map { |account| account["id"] }.sort
+    )
+  end
+
+  test "should return an empty array when the current user has no bank accounts" do
+    sign_in users(:john)
+    get bank_accounts_url
+    assert_response :success
+    assert_equal [], JSON.parse(response.body)["bank_accounts"]
+  end
+
+  test "should return unauthorized when the user is not authenticated" do
+    get bank_accounts_url
+    assert_response :unauthorized
+  end
+
   private
 
   def create_bank_account(overrides = {})

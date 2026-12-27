@@ -9,7 +9,7 @@ devise_for :users, controllers: {
   get "up" => "rails/health#show", as: :rails_health_check
   get "me", to: "current_user#show"
   get "csrf_token", to: "csrf_tokens#show"
-  resources :bank_accounts, only: [ :create ] do
+  resources :bank_accounts, only: [ :index, :create ] do
     resources :bank_statements, only: [ :create ]
   end
 end
