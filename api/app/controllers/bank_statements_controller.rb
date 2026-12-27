@@ -2,6 +2,15 @@ class BankStatementsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_bank_account
 
+  def index
+    bank_statements = current_user.bank_statements
+       render json: {
+        bank_statements: bank_statements.as_json(
+         only: [ :id, :original_filename, :status, :created_at ]
+      )
+    }, status: :ok
+  end
+
   def create
     file = params[:file]
 
@@ -15,7 +24,7 @@ class BankStatementsController < ApplicationController
       ProcessBankStatementJob.perform_later(bank_statement.id)
       render json: {
         bank_statement: bank_statement.as_json(
-          only: [ :id, :original_filename, :status ]
+          only: [ :id, :original_filename, :status, :created_at ]
         )
       }, status: :created
     else

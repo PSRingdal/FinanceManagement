@@ -15,3 +15,7 @@ alice:
 john:
   email: john@example.com
   encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+
+sarah:
+  email: sarah@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>

@@ -20,3 +20,10 @@ two:
   account_type: MyString
   currency: MyString
   user: alice
+
+sarah_account:
+  name: MyString
+  bank_name: MyString
+  account_type: MyString
+  currency: MyString
+  user: sarah

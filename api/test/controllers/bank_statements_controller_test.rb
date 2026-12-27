@@ -3,6 +3,8 @@ require "test_helper"
 class BankStatementsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @bank_account = bank_accounts(:bob_account)
+    @alice_account = bank_accounts(:two)
+    @sarah_account = bank_accounts(:sarah_account)
     @bank_statement = bank_statements(:november_statement)
   end
 
@@ -90,6 +92,29 @@ class BankStatementsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :not_found
+  end
+
+  test "should return the current user's bank statements" do
+    sign_in users(:bob)
+    get bank_account_bank_statements_url(@bank_account)
+    assert_response :success
+    bank_statements = JSON.parse(response.body)["bank_statements"]
+    assert_equal([ bank_statements(:october_statement).id, bank_statements(:november_statement).id, bank_statements(:december_statement).id ].sort,
+      bank_statements.map { |statement| statement["id"] }.sort
+    )
+  end
+
+  test "should not return another user's bank statements" do
+    sign_in users(:bob)
+    get bank_account_bank_statements_url(@alice_account)
+    assert_response :not_found
+  end
+
+  test "should return an empty array when user has no bank statements" do
+    sign_in users(:sarah)
+    get bank_account_bank_statements_url(@sarah_account)
+    assert_response :success
+    assert_equal [], JSON.parse(response.body)["bank_statements"]
   end
 
   private
