@@ -10,6 +10,6 @@ devise_for :users, controllers: {
   get "me", to: "current_user#show"
   get "csrf_token", to: "csrf_tokens#show"
   resources :bank_accounts, only: [ :index, :create ] do
-    resources :bank_statements, only: [ :index, :create ]
+    resources :bank_statements, only: [ :index, :create, :show ]
   end
 end

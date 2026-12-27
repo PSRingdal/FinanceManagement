@@ -20,7 +20,6 @@ class BankStatementsControllerTest < ActionDispatch::IntegrationTest
       end
     end
 
-
     assert_response :created
     assert @bank_account.bank_statements.last.file.attached?
   end
@@ -115,6 +114,21 @@ class BankStatementsControllerTest < ActionDispatch::IntegrationTest
     get bank_account_bank_statements_url(@sarah_account)
     assert_response :success
     assert_equal [], JSON.parse(response.body)["bank_statements"]
+  end
+
+  test "should return the requested bank statement" do
+    sign_in users(:bob)
+    get bank_account_bank_statement_url(@bank_account, @bank_statement)
+    assert_response :success
+    bank_statement = JSON.parse(response.body)["bank_statement"]
+    assert_equal(@bank_statement.id, bank_statement["id"])
+  end
+
+  test "should not return another user's bank statement" do
+    alice_statement = bank_statements(:september_statement)
+    sign_in users(:bob)
+    get bank_account_bank_statement_url(@alice_account, alice_statement)
+    assert_response :not_found
   end
 
   private

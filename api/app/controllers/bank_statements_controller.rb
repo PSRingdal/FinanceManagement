@@ -33,6 +33,15 @@ class BankStatementsController < ApplicationController
     end
   end
 
+  def show
+    bank_statement = current_user.bank_statements.find(params[:id])
+     render json: {
+        bank_statement: bank_statement.as_json(
+         only: [ :id, :original_filename, :status, :created_at ]
+      )
+    }, status: :ok
+  end
+
   private
 
   def set_bank_account
