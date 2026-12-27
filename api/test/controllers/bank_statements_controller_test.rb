@@ -149,6 +149,35 @@ class BankStatementsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "should destroy a bank statement" do
+    sign_in users(:bob)
+    assert_difference("BankStatement.count", -1) do
+      delete bank_account_bank_statement_url(@bank_account, @bank_statement)
+    end
+    bank_statement_id = JSON.parse(response.body)["id"]
+    message = JSON.parse(response.body)["message"]
+
+    assert_equal(@bank_statement.id, bank_statement_id)
+    assert_equal("Bank statement successfully deleted", message)
+    assert_response :success
+  end
+
+  test "should not destroy a bank statement when unauthenticated" do
+     assert_no_difference("BankStatement.count") do
+      delete bank_account_bank_statement_url(@bank_account, @bank_statement)
+    end
+    assert_response :unauthorized
+  end
+
+  test "should not destroy another user's bank statement" do
+    alice_statement = bank_statements(:september_statement)
+    sign_in users(:bob)
+     assert_no_difference("BankStatement.count") do
+      delete bank_account_bank_statement_url(@alice_account, alice_statement)
+    end
+    assert_response :not_found
+  end
+
   private
 
   def upload(file)

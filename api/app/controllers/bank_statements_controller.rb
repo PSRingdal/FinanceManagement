@@ -1,6 +1,7 @@
 class BankStatementsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_bank_account
+  before_action :set_bank_statement, only: [ :show, :destroy ]
 
   def index
     bank_statements = current_user.bank_statements
@@ -34,10 +35,9 @@ class BankStatementsController < ApplicationController
   end
 
   def show
-    bank_statement = current_user.bank_statements.find(params[:id])
-    import_errors = bank_statement.import_errors
+    import_errors = @bank_statement.import_errors
      render json: {
-        bank_statement: bank_statement.as_json(
+        bank_statement: @bank_statement.as_json(
          only: [ :id, :original_filename, :status, :created_at ]
       ),
        import_errors: import_errors.as_json(
@@ -46,10 +46,23 @@ class BankStatementsController < ApplicationController
     }, status: :ok
   end
 
+  def destroy
+    if @bank_statement.destroy
+      render json: {
+        id: @bank_statement.id, message: "Bank statement successfully deleted" }, status: :ok
+    else
+      render json: { errors: @bank_statement.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def set_bank_account
     @bank_account = current_user.bank_accounts.find(params[:bank_account_id])
+  end
+
+  def set_bank_statement
+    @bank_statement = current_user.bank_statements.find(params[:id])
   end
 
   def valid_file?(file)

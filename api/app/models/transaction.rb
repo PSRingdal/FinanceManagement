@@ -9,5 +9,4 @@ class Transaction < ApplicationRecord
 
   scope :manually_edited, -> { where(is_manually_edited: true) }
   scope :not_manually_edited, -> { where(is_manually_edited: false) }
-
 end
