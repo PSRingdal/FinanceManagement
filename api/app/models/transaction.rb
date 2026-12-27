@@ -6,4 +6,8 @@ class Transaction < ApplicationRecord
   validates :date, presence: true
   validates :description, presence: true
   validates :amount, presence: true, numericality: { other_than: 0, message: "can't be zero" }
+
+  scope :manually_edited, -> { where(is_manually_edited: true) }
+  scope :not_manually_edited, -> { where(is_manually_edited: false) }
+
 end

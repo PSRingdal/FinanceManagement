@@ -65,4 +65,35 @@ class BankStatementTest < ActiveSupport::TestCase
     assert_includes bank_statement.transactions, transactions(:grocery_payment)
     assert_includes bank_statement.transactions, transactions(:subscription_payment)
   end
+
+  test "should destroy unedited transactions with bank statement" do
+    bank_statement = build_statement
+    bank_statement.save!
+    bank_statement.transactions.create!(
+      bank_account: @bank_account,
+      date: Date.today,
+      description: "Groceries",
+      amount: 50
+    )
+    unedited = bank_statement.transactions.where(is_manually_edited: false)
+    assert unedited.exists?
+    bank_statement.destroy
+    assert_not unedited.exists?
+  end
+
+  test "should preserve manually edited transactions when bank statement is destroyed" do
+    bank_statement = build_statement
+    bank_statement.save!
+    edited = bank_statement.transactions.create!(
+      bank_account: @bank_account,
+      date: Date.today,
+      description: "Groceries",
+      amount: 50,
+      is_manually_edited: true
+    )
+    assert edited.is_manually_edited
+    bank_statement.destroy
+    assert Transaction.exists?(edited.id)
+    assert_nil edited.reload.bank_statement_id
+  end
 end
