@@ -35,9 +35,13 @@ class BankStatementsController < ApplicationController
 
   def show
     bank_statement = current_user.bank_statements.find(params[:id])
+    import_errors = bank_statement.import_errors
      render json: {
         bank_statement: bank_statement.as_json(
          only: [ :id, :original_filename, :status, :created_at ]
+      ),
+       import_errors: import_errors.as_json(
+         only: [ :row_number, :message, :error_type ]
       )
     }, status: :ok
   end

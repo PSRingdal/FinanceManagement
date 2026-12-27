@@ -116,12 +116,30 @@ class BankStatementsControllerTest < ActionDispatch::IntegrationTest
     assert_equal [], JSON.parse(response.body)["bank_statements"]
   end
 
-  test "should return the requested bank statement" do
+  test "should return the requested bank statement and its import errors" do
+    import_error = import_errors(:one)
+
     sign_in users(:bob)
     get bank_account_bank_statement_url(@bank_account, @bank_statement)
     assert_response :success
     bank_statement = JSON.parse(response.body)["bank_statement"]
+    import_errors = JSON.parse(response.body)["import_errors"]
     assert_equal(@bank_statement.id, bank_statement["id"])
+    assert_equal(
+      import_error.attributes.slice("row_number", "message", "error_type"),
+      import_errors[0].slice("row_number", "message", "error_type")
+    )
+  end
+
+  test "should return an empty array when the bank statement has no import errors" do
+    sign_in users(:bob)
+    @bank_statement = bank_statements(:december_statement)
+    get bank_account_bank_statement_url(@bank_account, @bank_statement)
+    assert_response :success
+    bank_statement = JSON.parse(response.body)["bank_statement"]
+    import_errors = JSON.parse(response.body)["import_errors"]
+    assert_equal(@bank_statement.id, bank_statement["id"])
+    assert_equal([], import_errors)
   end
 
   test "should not return another user's bank statement" do
