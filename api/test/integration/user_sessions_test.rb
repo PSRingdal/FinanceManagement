@@ -37,4 +37,10 @@ class UserSessionsTest < ActionDispatch::IntegrationTest
     post user_session_url, params: params
     assert_response :unauthorized
   end
+
+  test "should log out an authenticated user" do
+    sign_in users(:bob)
+    delete destroy_user_session_url
+    assert_response :no_content
+  end
 end

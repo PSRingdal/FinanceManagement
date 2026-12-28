@@ -12,7 +12,7 @@ class Users::SessionsController < Devise::SessionsController
     }, status: :ok
   end
 
-  def respond_to_on_destroy
-    head :no_content
+  def respond_to_on_destroy(non_navigational_status: :no_content)
+    head non_navigational_status
   end
 end
