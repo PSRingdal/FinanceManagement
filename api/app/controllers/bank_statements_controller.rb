@@ -62,7 +62,7 @@ class BankStatementsController < ApplicationController
   end
 
   def set_bank_statement
-    @bank_statement = current_user.bank_statements.find(params[:id])
+    @bank_statement = @bank_account.bank_statements.find(params[:id])
   end
 
   def valid_file?(file)

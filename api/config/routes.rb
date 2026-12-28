@@ -11,6 +11,6 @@ devise_for :users, controllers: {
   get "csrf_token", to: "csrf_tokens#show"
   resources :bank_accounts, only: [ :index, :create ] do
     resources :bank_statements, only: [ :index, :create, :show, :destroy ]
-      resources :transactions, only: [ :index ]
+      resources :transactions, only: [ :index, :update ]
   end
 end
