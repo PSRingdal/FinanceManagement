@@ -8,7 +8,9 @@ class ProcessBankStatementJobTest < ActiveJob::TestCase
 
   test "should mark bank statement as completed after successful processing" do
     @bank_statement.file.attach(valid_csv_file)
-    ProcessBankStatementJob.perform_now(@bank_statement.id)
+    assert_difference("@bank_statement.transactions.count", 2) do
+      ProcessBankStatementJob.perform_now(@bank_statement.id)
+    end
     @bank_statement.reload
     assert_equal "completed", @bank_statement.status
   end
