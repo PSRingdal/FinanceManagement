@@ -50,5 +50,6 @@ class TransactionsControllerTest < ActionDispatch::IntegrationTest
       only: [ :id, :date, :description, :amount, :category_id, :created_at, :updated_at ]
     )
     assert_equal expected, updated_transaction
+    assert @transaction.is_manually_edited?
   end
 end
