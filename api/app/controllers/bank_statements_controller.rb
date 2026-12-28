@@ -4,7 +4,7 @@ class BankStatementsController < ApplicationController
   before_action :set_bank_statement, only: [ :show, :destroy ]
 
   def index
-    bank_statements = current_user.bank_statements
+    bank_statements = @bank_account.bank_statements
        render json: {
         bank_statements: bank_statements.as_json(
          only: [ :id, :original_filename, :status, :created_at ]
