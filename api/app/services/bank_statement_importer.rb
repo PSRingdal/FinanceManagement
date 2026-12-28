@@ -53,7 +53,11 @@ class BankStatementImporter
           errors << { row_number: index + 2, message: "Description is missing or blank.", error_type: "missing_description" }
           next
         end
-        transaction = @bank_statement.bank_account.transactions.create(date: parsed_date, description: description, amount: parsed_amount, bank_statement: @bank_statement)
+        if @bank_statement.bank_account.transactions.where(date: parsed_date, description: description, amount: parsed_amount).exists?
+          next
+        else
+          transaction = @bank_statement.bank_account.transactions.create(date: parsed_date, description: description, amount: parsed_amount, bank_statement: @bank_statement)
+        end
         unless transaction.persisted?
           transaction.errors.full_messages.each do |error|
             errors << { row_number: index + 2, message: error, error_type: "invalid_transaction" }

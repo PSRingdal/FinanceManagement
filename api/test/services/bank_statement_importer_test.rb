@@ -54,6 +54,25 @@ class BankStatementImporterTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "should not create duplicate transactions when importing the same transaction twice" do
+    @bank_statement.file.attach(valid_csv_file)
+    errors = nil
+    assert_difference("@bank_account.transactions.count", 2) do
+      errors = BankStatementImporter.new(@bank_statement).call
+    end
+    assert_empty errors
+    assert_equal 2, @bank_statement.transactions.count
+
+    bank_statement = bank_statements(:january_statement)
+    bank_statement.file.attach(valid_csv_file)
+    errors = nil
+    assert_no_difference("@bank_account.transactions.count") do
+      errors = BankStatementImporter.new(bank_statement).call
+    end
+    assert_empty errors
+    assert_equal 0, bank_statement.transactions.count
+  end
+
   def valid_csv_file
     file_fixture_upload("bank_statement.csv", "text/csv")
   end

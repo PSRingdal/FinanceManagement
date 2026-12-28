@@ -98,7 +98,11 @@ class BankStatementsControllerTest < ActionDispatch::IntegrationTest
     get bank_account_bank_statements_url(@bank_account)
     assert_response :success
     bank_statements = JSON.parse(response.body)["bank_statements"]
-    assert_equal([ bank_statements(:october_statement).id, bank_statements(:november_statement).id, bank_statements(:december_statement).id ].sort,
+    assert_equal([
+      bank_statements(:october_statement).id,
+      bank_statements(:november_statement).id,
+      bank_statements(:december_statement).id,
+      bank_statements(:january_statement).id ].sort,
       bank_statements.map { |statement| statement["id"] }.sort
     )
   end

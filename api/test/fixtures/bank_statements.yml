@@ -1,4 +1,8 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+january_statement:
+  original_filename: "bank_statement.csv"
+  status: "pending"
+  bank_account: bob_account
 
 december_statement:
   original_filename: MyString
