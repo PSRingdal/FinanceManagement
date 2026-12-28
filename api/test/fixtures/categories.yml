@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 groceries:
-  name: MyString
+  name: groceries
   category_type: MyString
 
 subscription:
-  name: MyString
+  name: subscription
   category_type: MyString
 
 salary:
-  name: MyString
+  name: salary
   category_type: MyString
