@@ -52,4 +52,20 @@ class TransactionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal expected, updated_transaction
     assert @transaction.is_manually_edited?
   end
+
+  test "should not update a transaction with an invalid amount" do
+    sign_in users(:bob)
+    original_attributes = @transaction.slice(:description, :amount, :category_id)
+    params = {
+      transaction: {
+        description: "Updated grocery payment",
+        amount: 0,
+        category_id: categories(:subscription).id
+      }
+    }
+    patch bank_account_transaction_url(@bank_account, @transaction), params: params
+    assert_response :unprocessable_entity
+    assert_equal original_attributes, @transaction.reload.slice(:description, :amount, :category_id)
+    assert_not @transaction.is_manually_edited?
+  end
 end
