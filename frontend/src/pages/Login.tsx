@@ -1,0 +1,45 @@
+export default function Login() {
+
+  async function handleLogin(formData: FormData) {
+    const email = formData.get("email")
+    const password = formData.get("password")
+    if (typeof email !== "string" || typeof password !== "string") {
+      return
+    }
+
+  const csrfResponse = await fetch("http://localhost:3000/csrf_token", {
+    method: "GET",
+    credentials: "include"
+  })
+    const csrfData = await csrfResponse.json();
+    console.log(csrfData)
+
+
+  const response = await fetch("http://localhost:3000/users/sign_in", {
+    method: "POST",
+    headers:  {"Content-Type": "application/json", "X-CSRF-Token": csrfData.csrf_token},
+    body: JSON.stringify ({user:{ "email": email, "password": password}}),
+    credentials: "include"
+  })
+    const data = await response.text();
+    console.log(response.status)
+    console.log(data)
+  }
+
+  return(
+    <main>
+      <form action={handleLogin}>
+        <h1>Welcome back</h1>
+        <label>
+          Email
+          <input name="email" type="email" id="email" placeholder="test@mail.com" required />
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" id="password" placeholder="*******" required />
+        </label>
+        <button type="submit">Login</button>
+      </form>
+    </main>
+  )
+}
