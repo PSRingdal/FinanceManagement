@@ -1,4 +1,8 @@
-export default function Login() {
+import { Link } from "react-router";
+
+
+export default function Login(props: { onSuccess: () => void }) {
+
 
   async function handleLogin(formData: FormData) {
     const email = formData.get("email")
@@ -22,8 +26,10 @@ export default function Login() {
     credentials: "include"
   })
     const data = await response.text();
-    console.log(response.status)
     console.log(data)
+    if (response.ok) {
+      props.onSuccess()
+    }
   }
 
   return(
@@ -39,6 +45,7 @@ export default function Login() {
           <input name="password" type="password" id="password" placeholder="*******" required />
         </label>
         <button type="submit">Login</button>
+        <Link to="/signup">Sign up</Link>
       </form>
     </main>
   )

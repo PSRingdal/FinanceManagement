@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 export default function SignUp() {
 
   async function handleSignUp(formData: FormData) {
@@ -44,6 +46,7 @@ export default function SignUp() {
           <input name="password_confirmation" type="password" id="password_confirmation" placeholder="*******" required/>
         </label>
         <button type="submit">Sign Up</button>
+        <Link to="/login">Login</Link>
       </form>
     </main>
   )
