@@ -6,7 +6,7 @@ import SignUp from './pages/SignUp'
 import Dashboard from './pages/Dashboard'
 import ProtectedRoute from "./ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout"
-
+import {AuthProvider} from "./contexts/AuthContext";
 
 export default function App() {
   const navigate = useNavigate()
@@ -16,17 +16,19 @@ export default function App() {
   }
 
   return (
-    <Routes>
-      <Route path="/login" element={<Login onSuccess={handleLoginSuccess} />} />
-      <Route path="/signup" element={<SignUp />} />
+    <AuthProvider>
+      <Routes>
+        <Route path="/login" element={<Login onSuccess={handleLoginSuccess} />} />
+        <Route path="/signup" element={<SignUp />} />
 
-      <Route element={
-        <ProtectedRoute>
-          <DashboardLayout />
-        </ProtectedRoute>
-      }>
-        <Route path="/dashboard" element={<Dashboard />} />
-      </Route>
-    </Routes>
+        <Route element={
+          <ProtectedRoute>
+            <DashboardLayout />
+          </ProtectedRoute>
+        }>
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
+      </Routes>
+    </AuthProvider>
   )
 }
