@@ -7,7 +7,7 @@ export default function DashboardHeader() {
 
       <div className="dashboard-header-welcome">
         <h1 className="dashboard-welcome-title">Welcome back</h1>
-        <button className="dashboard-import-button">Import Statement</button>
+        <button className="dashboard-import-button">Import CSV file</button>
       </div>
     </header>
   )

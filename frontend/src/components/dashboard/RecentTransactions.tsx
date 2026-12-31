@@ -7,6 +7,13 @@ export default function RecentTransactions() {
       <h2>Recent Transactions</h2>
     </div>
     <ul>
+      <li className="transaction-header transaction-header-label">
+        <div>Description</div>
+        <div>Category</div>
+        <div>Date</div>
+        <div>Amount</div>
+
+      </li>
       <li className="transaction-row">
         <div className="transaction-description">Salary</div>
         <div className="transaction-category">Income</div>

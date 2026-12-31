@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import SignUp from './pages/SignUp'
 import Dashboard from './pages/Dashboard'
 import ProtectedRoute from "./ProtectedRoute";
+import DashboardLayout from "./components/DashboardLayout"
 
 
 export default function App() {
@@ -14,15 +15,18 @@ export default function App() {
     navigate("/dashboard")
   }
 
-  return(
+  return (
     <Routes>
-      <Route path="/login" element={<Login onSuccess={handleLoginSuccess} />}/>
+      <Route path="/login" element={<Login onSuccess={handleLoginSuccess} />} />
       <Route path="/signup" element={<SignUp />} />
-      <Route path="/dashboard" element={
-      <ProtectedRoute>
-        <Dashboard />
-      </ProtectedRoute>
-      }/>
+
+      <Route element={
+        <ProtectedRoute>
+          <DashboardLayout />
+        </ProtectedRoute>
+      }>
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Route>
     </Routes>
   )
 }
