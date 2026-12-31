@@ -1,8 +1,10 @@
 import { NavLink } from "react-router";
 import { LayoutDashboard , ArrowLeftRight, Landmark, Tags, Settings } from 'lucide-react';
+import { useAuth } from "../contexts/useAuth";
 
 
 export default function Sidebar() {
+  const { logout } = useAuth()
   return(
     <nav className="sidebar">
       <div className="sidebar-brand">
@@ -15,6 +17,7 @@ export default function Sidebar() {
         <li><NavLink to="/categories" end> <Tags /> Categories</NavLink></li>
         <li><NavLink to="/settings" end> <Settings /> Settings</NavLink></li>
       </ul>
+      <button onClick={logout}>Logout</button>
     </nav>
   )
 

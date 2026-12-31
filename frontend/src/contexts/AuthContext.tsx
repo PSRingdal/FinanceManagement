@@ -28,8 +28,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   },[])
 
+  async function logout() {
+    const csrfResponse = await fetch("http://localhost:3000/csrf_token", {
+    method: "GET",
+    credentials: "include"
+  })
+    const csrfData = await csrfResponse.json();
+
+    const response = await fetch("http://localhost:3000/users/sign_out", {
+      method: "DELETE",
+      headers:  {"Content-Type": "application/json", "X-CSRF-Token": csrfData.csrf_token},
+      credentials: "include"
+    })
+    if (response.ok) {
+      setUser(null)
+      }
+    }
+
   return(
-    <AuthContext value={{user, isLoading, setUser }}>
+    <AuthContext value={{user, isLoading, setUser, logout}}>
       {children}
     </AuthContext>
   )

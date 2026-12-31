@@ -1,7 +1,10 @@
 import { Link } from "react-router";
+import { useAuth } from "../contexts/useAuth";
+
 
 
 export default function Login(props: { onSuccess: () => void }) {
+  const { setUser } = useAuth();
 
 
   async function handleLogin(formData: FormData) {
@@ -25,9 +28,10 @@ export default function Login(props: { onSuccess: () => void }) {
     body: JSON.stringify ({user:{ "email": email, "password": password}}),
     credentials: "include"
   })
-    const data = await response.text();
+    const data = await response.json();
     console.log(data)
     if (response.ok) {
+      setUser(data.user);
       props.onSuccess()
     }
   }

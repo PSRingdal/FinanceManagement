@@ -6,9 +6,10 @@ export type User = {
   email: string
 }
 
-export type AuthContextType = {
+export type AuthContextType  = {
   user:  User | null
   isLoading: boolean
   setUser: (user: User | null) => void
+  logout: () => Promise<void>
 }
 export const AuthContext = createContext<AuthContextType | null>(null)
