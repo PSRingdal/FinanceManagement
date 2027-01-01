@@ -1,4 +1,5 @@
 import { Legend, Bar, BarChart , Tooltip, XAxis, YAxis,  ResponsiveContainer  } from 'recharts';
+import type { BankAccount } from "../../api/bankAccounts";
 
 type CashFlowData = {
   month: string
@@ -15,13 +16,15 @@ const cashFlowData: CashFlowData[] = [
   { month: "December", income: 4200, expenses: 2150 }
 ]
 
-const currencyFormatter = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP"})
 const compactCurrencyFormatter = new Intl.NumberFormat("en-GB", {style: "currency", currency: "GBP", notation: "compact", maximumFractionDigits: 1,});
 const tooltipOrder = ["Income", "Expenses"];
 
 
 
-export default function CashFlowChart() {
+export default function CashFlowChart(props:{ accounts: BankAccount[] }) {
+  const accounts = props.accounts
+  const currencyFormatter = new Intl.NumberFormat("en-GB", { style: "currency", currency: accounts[0]?.currency ?? "GBP" })
+
 
   return(
     cashFlowData.length === 0 ? (
@@ -34,8 +37,8 @@ export default function CashFlowChart() {
       <BarChart data={cashFlowData}>
         <XAxis dataKey="month"/>
         <YAxis tickFormatter={(value) => typeof value === 'number' ? compactCurrencyFormatter.format(value) : String(value) }/>
-        <Bar dataKey="income" fill="#C4EBAE" name="Income"/>
-        <Bar dataKey="expenses" fill="#1C1B1A" name="Expenses"/>
+        <Bar dataKey="income" fill="#00F0E1" name="Income"/>
+        <Bar dataKey="expenses" fill="#C7C6C5" name="Expenses"/>
         <Tooltip
         formatter={(value) => typeof value === 'number' ? currencyFormatter.format(value) : String(value) }
         itemSorter={(item) => tooltipOrder.indexOf(String(item.name))}

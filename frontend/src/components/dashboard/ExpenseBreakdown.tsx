@@ -1,4 +1,5 @@
 import { Bar, BarChart , Tooltip, XAxis, YAxis,  ResponsiveContainer  } from 'recharts';
+import type { BankAccount } from "../../api/bankAccounts";
 
 
 type CategoryExpense = {
@@ -12,10 +13,12 @@ const expenseData: CategoryExpense[] = [
   { category: "Transport", amount: 200 },
   { category: "Entertainment", amount: 150 }
 ]
-const currencyFormatter = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP"})
 const compactCurrencyFormatter = new Intl.NumberFormat("en-GB", {style: "currency", currency: "GBP", notation: "compact", maximumFractionDigits: 1,});
 
-export default function ExpenseBreakdown() {
+export default function ExpenseBreakdown(props :{ accounts: BankAccount[] }) {
+  const accounts = props.accounts
+  const currencyFormatter = new Intl.NumberFormat("en-GB", { style: "currency", currency: accounts[0]?.currency ?? "GBP"})
+
   return(
     expenseData.length === 0 ? (
       <div className='expense-data-empty-state'>
@@ -25,7 +28,7 @@ export default function ExpenseBreakdown() {
       <BarChart layout="vertical" data={expenseData}>
         <XAxis type="number" tickFormatter={(value) => typeof value === 'number' ? compactCurrencyFormatter.format(value) : String(value) } />
         <YAxis type="category" dataKey="category" width={100} />
-        <Bar dataKey="amount" fill="#C4EBAE"/>
+        <Bar dataKey="amount" fill="#00F0E1"/>
         <Tooltip formatter={(value) => typeof value === 'number' ? currencyFormatter.format(value) : String(value) }/>
       </BarChart>
     </ResponsiveContainer>

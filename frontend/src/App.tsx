@@ -6,8 +6,7 @@ import SignUp from './pages/SignUp'
 import Dashboard from './pages/Dashboard'
 import ProtectedRoute from "./ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout"
-import {AuthProvider} from "./contexts/AuthContext";
-
+import { AuthProvider} from "./contexts/AuthProvider";
 export default function App() {
   const navigate = useNavigate()
 
